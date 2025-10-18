@@ -1,4 +1,4 @@
-package odin_project
+package odin_project_creator
 
 import "core:fmt"
 import "core:os"

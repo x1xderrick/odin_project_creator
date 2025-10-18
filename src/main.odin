@@ -1,4 +1,4 @@
-package odin_project
+package odin_project_creator
 
 import "core:os"
 
@@ -30,6 +30,8 @@ main :: proc() {
 			return
 		}
 		create_project_new(args[2])
+	case "--version":
+		version_print()
 	case:
 		usage_print(args[0])
 	}
