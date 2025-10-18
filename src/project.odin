@@ -72,5 +72,28 @@ create_project_new :: proc(path : string) {
 
 // Create a new project in the current directory using directory name as the project name
 create_project_init :: proc() {
-	fmt.println("Init Project is not supported at this time.")
+	current_dir := os.get_current_directory()
+	project_name := filepath.base(current_dir)
+
+	src_dir_err := os.make_directory("src")
+	if src_dir_err != nil {
+		fmt.eprintfln("Error creating the src directory: %v", src_dir_err)
+		return
+	}
+
+	main_source, build_source := template_read(project_name)
+	defer delete(main_source)
+	defer delete(build_source)
+
+	main_write_success := os.write_entire_file(filepath.join({current_dir, "src", "main.odin"}), transmute([]byte)main_source)
+	if !main_write_success {
+		fmt.eprintln("Failed to write to main.odin")
+		return
+	}
+
+	build_write_success := os.write_entire_file(filepath.join({current_dir, "build.cmd"}), transmute([]byte)build_source)
+	if !build_write_success {
+		fmt.eprintln("Failed to write to main.odin")
+		return
+	}
 }

@@ -4,17 +4,22 @@ import "core:fmt"
 
 help_menu_print :: proc() {
 	fmt.println("--- Help Menu ---")
+	fmt.println("op.exe [OPTION]")
 	fmt.println("op.exe [OPTION] [PATH]")
 	fmt.println()
 	fmt.println("--help")
 	fmt.println("\tOpens this help menu")
+	fmt.println("-i, --init")
+	fmt.println("\tCreates a new project in the current directory. Do NOT pass [PATH] to init")
 	fmt.println("-n, --new")
 	fmt.println("\tCreates a new project at the given [PATH]")
 	fmt.println("\t[PATH] can be an absolute or relative path")
 	fmt.println("\tThe project name will be the final directory name in the [PATH]")
+	
 }
 
 usage_print :: proc(app : string) {
+	fmt.eprintfln("{:v} Usage: {:v} [OPTION]", app, app)
 	fmt.eprintfln("{:v} Usage: {:v} [OPTION] [PATH]", app, app)
 	fmt.eprintln("Use the option --help for help menu")	
 }
