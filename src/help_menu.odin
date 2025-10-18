@@ -14,7 +14,9 @@ help_menu_print :: proc() {
 	fmt.println("-n, --new")
 	fmt.println("\tCreates a new project at the given [PATH]")
 	fmt.println("\t[PATH] can be an absolute or relative path")
-	fmt.println("\tThe project name will be the final directory name in the [PATH]")
+	fmt.println("\tThe project name will be the final directory name in the [PATH]\n")
+	fmt.println("-v, --version")
+	fmt.println("\tPrints the version number")
 	
 }
 

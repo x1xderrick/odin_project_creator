@@ -30,6 +30,8 @@ main :: proc() {
 			return
 		}
 		create_project_new(args[2])
+	case "-v":
+		fallthrough
 	case "--version":
 		version_print()
 	case:
