@@ -1,4 +1,6 @@
 example.cmd
 install.cmd
+package.cmd
 build_info.txt
+dist/
 build/
