@@ -3,7 +3,7 @@ package odin_project_creator
 import "core:fmt"
 
 @(private = "file")
-OPC_VERSION :: "v0.3.1"
+OPC_VERSION :: "v0.4.0"
 
 IS_RELEASE :: #config(RELEASE, false)
 

@@ -29,6 +29,7 @@ EXIT /B %ERRORLEVEL%
 REM Function to delete files from build directory
 :clean
 
-DEL /S /Q build\*
+IF EXIST build RMDIR /S /Q build
+IF EXIST dist RMDIR /S /Q dist
 
 EXIT /B 0
